@@ -26,21 +26,11 @@ Los PDFs estan en `data/pdfs/`. Se han descargado recursos educativos del Natura
 - `10_adventures_with_dippy_secrets_of_rocks.pdf`
 
 Tambien se incluye `data/fuentes_pdf.md` con las URLs de origen.
-En total son 10 PDFs y unas 88 paginas aproximadas, por lo que se supera el minimo de 3 documentos o unas 20 paginas.
-
-## Stack tecnologico
-
-- LLM: Google Gemini
-- Embeddings: Gemini Embeddings
-- Vector store: ChromaDB
-- Framework de agente: LangGraph
-- Base LangChain: LangChain, langchain-google-genai, langchain-chroma y PyPDFLoader
-- Entorno: Jupyter Notebook
-- Bonus local: Streamlit
 
 ## Instalacion
 
 1. Crear y activar un entorno virtual:
+Cambiar el nombre del archivo ".venv.example" a ".venv"
 
 ```powershell
 python -m venv .venv
@@ -69,7 +59,7 @@ copy .env.example .env
 4. Editar `.env` y poner la API key de Gemini:
 
 ```env
-GEMINI_API_KEY=tu_api_key_real
+GEMINI_API_KEY=poner tu apikey
 GEMINI_MODEL=gemini-2.5-flash-lite
 GEMINI_EMBEDDING_MODEL=models/gemini-embedding-2
 RAG_CHUNK_SIZE=2200
@@ -78,34 +68,7 @@ RAG_INDEX_BATCH_SIZE=1
 RAG_INDEX_BATCH_SLEEP=1.5
 ```
 
-Las variables `RAG_CHUNK_*` reducen el numero de fragmentos a indexar. Las variables `RAG_INDEX_*` hacen que la primera indexacion en ChromaDB se haga de uno en uno, que es lo mas estable con `models/gemini-embedding-2`. Cuando `chroma_db/` ya esta creado, el proyecto reutiliza el indice y no vuelve a recalcular embeddings.
-
-## Ejecucion en notebook
-
-Abrir Jupyter:
-
-```powershell
-jupyter notebook
-```
-
-Despues abre:
-
-```text
-notebooks/asistente_experto_gemini_rag_langgraph.ipynb
-```
-
-Ejecuta las celdas en orden. El notebook:
-
-1. Carga variables de entorno.
-2. Lee los PDFs de `data/pdfs/` o usa la cache de texto extraido en `data/cache/pdf_pages.json`.
-3. Divide el texto en chunks.
-4. Crea la base vectorial en `chroma_db/`.
-5. Prueba la recuperacion semantica.
-6. Construye el agente con LangGraph.
-7. Ejecuta preguntas de ejemplo.
-8. Incluye una celda interactiva tipo chat.
-
-## Streamlit opcional
+## Streamlit
 
 Se incluye una interfaz local sencilla como bonus:
 
@@ -139,18 +102,5 @@ El prompt fuerza al asistente a comportarse como experto divulgativo y no como u
 ## Archivos de apoyo
 
 - `evaluacion/preguntas_prueba.md`: preguntas de prueba con respuestas esperadas.
-- `PRESENTACION.md`: guion breve para una demo oral de 5 a 10 minutos.
 - `data/fuentes_pdf.md`: fuentes de los PDFs.
 
-## Checklist de evaluacion
-
-- Base de conocimiento con mas de 3 documentos PDF: completado.
-- Corpus equivalente a varias paginas de texto educativo: completado.
-- ChromaDB con embeddings de Gemini: implementado en notebook.
-- RAG con Gemini: implementado en LangGraph.
-- System prompt personalizado y justificado: documentado.
-- Memoria conversacional: implementada con `MemorySaver` y `thread_id`.
-- Interaccion por texto en notebook: incluida.
-- Minimo 5 preguntas de ejemplo: incluidas.
-- Preguntas de prueba con respuestas esperadas: incluidas.
-- Streamlit local: incluido como bonus.
