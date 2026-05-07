@@ -37,7 +37,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-Si `python` no esta disponible, prueba con:
+Si `python` no esta disponible, probrar con:
 
 ```powershell
 py -m venv .venv
@@ -50,13 +50,7 @@ py -m venv .venv
 pip install -r requirements.txt
 ```
 
-3. Crear archivo `.env` a partir de `.env.example`:
-
-```powershell
-copy .env.example .env
-```
-
-4. Editar `.env` y poner la API key de Gemini:
+4. Editar `.venv` y poner la API key de Gemini:
 
 ```env
 GEMINI_API_KEY=poner tu apikey
